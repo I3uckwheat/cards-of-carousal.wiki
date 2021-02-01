@@ -9,7 +9,7 @@ When using [npm i](https://docs.npmjs.com/cli/v6/commands/npm-install) make sure
 If you are currently in the root CoC directory and need to add the `prop-types` package to the project dependencies for a frontend component, from the terminal:
 
 1. `cd frontend/`
-2. `npm i -S prop-types`
+2. `npm i prop-types`
 
 ### Related Errors/ESLint rules
 
