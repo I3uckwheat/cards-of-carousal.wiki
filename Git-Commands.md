@@ -1,5 +1,3 @@
-This is a work in progress.
-
 Cloning the repo to your machine: `git clone git@github.com:I3uckwheat/cards-of-carousal.git`
 
 Creating a new branch for your feature: `git checkout -b feature/issue#-feature-name`
