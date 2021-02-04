@@ -1,5 +1,23 @@
 Full documentation here: https://www.notion.so/On-boarding-d06a0276960f4046884f2293f02b49e2
 
+# Feature Checklist
+- [ ] Have I committed all my code?
+- [ ] Have I written good commit messages?
+- [ ] Have I pushed my code?
+- [ ] Have I made a PR with a good description?
+- [ ] Have I moved my ticket to "ready for review" in the kanban board?
+- [ ] Have I posted in the "request-for-review" channel?
+
+# Changes Needed Checklist
+- [ ] Have I acknowledged the changes that need to be made?
+- [ ] Have I asked necessary clarifying questions?
+- [ ] Have I satisfied all of the changes, but no more?
+- [ ] Have I committed my code?
+- [ ] Have I pushed my code?
+- [ ] Have I moved my ticket to "ready for review" in the kanban board?
+- [ ] Have I posted in the "request-for-review" channel?
+
+
 # General Tips
 * Be sure to have good commit messages EVERY TIME you commit, refrain from using a commit message as `save`
 * change your commit message editor and write out multi-line commits: 
