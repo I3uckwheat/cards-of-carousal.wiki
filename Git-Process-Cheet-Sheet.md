@@ -19,3 +19,8 @@ This can happen when you are dependent on some changes that were merged after yo
 
 ## I need to return the code I stashed back to my working enviornment
 * use `git stash pop` or `git stash apply`
+
+## I need to make some changes to my commit messages
+**THIS IS VERY DANGEROUS IF DONE INCORRECTLY**
+* Make a backup branch before making ANY history changes: `git checkout -b feature/33-my-backup-branch-with-good-name`
+* https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History
