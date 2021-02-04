@@ -1,5 +1,15 @@
 Full documentation here: https://www.notion.so/On-boarding-d06a0276960f4046884f2293f02b49e2
 
+# General Tips
+* Be sure to have good commit messages EVERY TIME you commit, refrain from using a commit message as `save`
+* change your commit message editor and write out multi-line commits: 
+  * https://zwbetz.com/use-vscode-as-your-default-text-editor-for-git/
+* Follow this commit guide: https://gist.github.com/matthewhudson/1475276
+* Use an active voice: `Fix card generator`
+* https://chris.beams.io/posts/git-commit/
+
+# I want to....
+
 ## I need to create a feature
 * Use the `feature/` prefix for your branch name
 * `feature/22-card-flipping-animation`
