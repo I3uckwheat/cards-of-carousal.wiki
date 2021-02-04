@@ -26,13 +26,13 @@ Full documentation here: https://www.notion.so/On-boarding-d06a0276960f4046884f2
 * Use an active voice: `Fix card generator`
 * https://chris.beams.io/posts/git-commit/
 
-# I want to....
+# I need to....
 
 ## I need to create a feature
 * Use the `feature/` prefix for your branch name
 * `feature/22-card-flipping-animation`
 
-## I am fixing a bug that exists in `main`
+## I need to fix a bug that exists in `main`
 * Use the `bug/` prefix for your branch name
 * `bug/44-fix-weird-issue`
 
