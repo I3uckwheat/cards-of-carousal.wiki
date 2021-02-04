@@ -1,0 +1,21 @@
+Full documentation here: https://www.notion.so/On-boarding-d06a0276960f4046884f2293f02b49e2
+
+## I need to create a feature
+* Use the `feature/` prefix for your branch name
+* `feature/22-card-flipping-animation`
+
+## I am fixing a bug that exists in `main`
+* Use the `bug/` prefix for your branch name
+* `bug/44-fix-weird-issue`
+
+## I need to merge upstream into my local branch to continue working
+This can happen when you are dependent on some changes that were merged after you created your branch
+* Use `git stash` if you are not ready to commit a meaningful commit
+* Checkout to `main` and pull: `git checkout main; git pull`
+* checkout back to your feature branch and merge `main`: `git merge main --ff-only`
+    * We use the `--ff-only` flag to prevent a merge commit
+* If the `--ff-only` flag fails and asks you to do a **rebase**: `git rebase main`
+* If this doesn't go smoothly and you do not know how to progress, ask for help
+
+## I need to return the code I stashed back to my working enviornment
+* use `git stash pop` or `git stash apply`
