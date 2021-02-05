@@ -39,6 +39,7 @@ Full documentation here: https://www.notion.so/On-boarding-d06a0276960f4046884f2
 ## I need to merge upstream into my local branch to continue working
 This can happen when you are dependent on some changes that were merged after you created your branch
 * Use `git stash` if you are not ready to commit a meaningful commit
+* Create a backup branch in case things go south and you need to restart.
 * Checkout to `main` and pull: `git checkout main; git pull`
 * checkout back to your feature branch and merge `main`: `git merge main --ff-only`
     * We use the `--ff-only` flag to prevent a merge commit
