@@ -24,7 +24,7 @@ Full documentation here: https://www.notion.so/On-boarding-d06a0276960f4046884f2
   * https://zwbetz.com/use-vscode-as-your-default-text-editor-for-git/
 * Follow this commit guide: https://gist.github.com/matthewhudson/1475276
 * Use an active voice: `Fix card generator`
-* https://chris.beams.io/posts/git-commit/
+* IMPORTANT: https://chris.beams.io/posts/git-commit/
 
 # I need to....
 
