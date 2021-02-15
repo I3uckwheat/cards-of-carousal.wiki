@@ -1,4 +1,4 @@
-There are often times where a refactor is necessary or desired, but we should follow some guidelines in doing so to help prevent merge conflicts and more rework. We refactor code to make it easier to work with over time, or to increase performance.
+There are often times where a refactor is necessary or desired, but we should follow some guidelines in doing so to help prevent merge conflicts and more rework. We refactor code to make it easier to work with over time, or to increase performance. Refactoring is best done as you work on the application to help prevent stacking up tech debt, but we need to be careful with how we do this to prevent re-work, merge conflicts, and stepping on toes.
 
 # Do
 * Refactor a component you're working in currently if you find a better way of writing the existing code
