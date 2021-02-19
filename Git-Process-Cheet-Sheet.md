@@ -36,6 +36,10 @@ Full documentation here: https://www.notion.so/On-boarding-d06a0276960f4046884f2
 * Use the `bug/` prefix for your branch name
 * `bug/44-fix-weird-issue`
 
+## I need to refactor some code
+* Use the `refactor/` prefix for your branch name
+* `refactor/123-update-css-vars`
+
 ## I need to merge upstream into my local branch to continue working
 This can happen when you are dependent on some changes that were merged after you created your branch
 * Use `git stash` if you are not ready to commit a meaningful commit
