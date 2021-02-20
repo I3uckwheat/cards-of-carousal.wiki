@@ -22,6 +22,11 @@ This will push your commits to GitHub, create your branch on GitHub and set your
 
 After setting your branch upstream, whenever you need to push, use: `git push`
 
+### Testing others unmerged PR code
+
+git fetch origin <branch name>
+git checkout <branch name>
+
 ### TO DO
 
 This guide is still a work in progress. If there are things you want to add, please bring them up in #help.
