@@ -24,8 +24,9 @@ After setting your branch upstream, whenever you need to push, use: `git push`
 
 ### Testing others unmerged PR code
 
-git fetch origin <branch name>
-git checkout <branch name>
+`git fetch origin <branch name>`
+
+`git checkout <branch name>`
 
 ### TO DO
 
