@@ -6,7 +6,7 @@ BAD: ![](https://media.discordapp.net/attachments/512641015052763138/81136639813
 GOOD: ![](https://media.discordapp.net/attachments/512641015052763138/811366427629846538/CleanShot_2021-02-16_at_16.37.232x.png?width=991&height=849)
 
 
-###Styled Componenet pattern
+# Styled Componenet pattern
 
 https://github.com/styled-components/styled-components/issues/418#issuecomment-275589908
 
