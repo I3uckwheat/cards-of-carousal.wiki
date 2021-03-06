@@ -26,7 +26,7 @@ After setting your branch upstream, whenever you need to push, use: `git push`
 
 `git fetch origin <branch name>`
 
-`git checkout <branch name>`
+`git switch <branch name>`
 
 ### TO DO
 
