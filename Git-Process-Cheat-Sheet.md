@@ -32,9 +32,13 @@ Full documentation here: https://www.notion.so/On-boarding-d06a0276960f4046884f2
 * Use the `feature/` prefix for your branch name
 * `feature/22-card-flipping-animation`
 
-## I need to fix a bug that exists in `main`
+## I need to fix a bug that exists in `main` and I have a ticket
 * Use the `bug/` prefix for your branch name
 * `bug/44-fix-weird-issue`
+
+## I need to fix a bug that does not have a ticket, but exists on main
+* use the `hotfix/` prefix for your branch name
+* `hotfix/fix-something`
 
 ## I need to refactor some code
 * Use the `refactor/` prefix for your branch name
