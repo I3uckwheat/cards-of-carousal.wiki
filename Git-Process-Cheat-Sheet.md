@@ -19,6 +19,7 @@ Full documentation here: https://www.notion.so/On-boarding-d06a0276960f4046884f2
 
 
 # General Tips
+* `npm run install-all` before making new branches
 * Be sure to have good commit messages EVERY TIME you commit, refrain from using a commit message as `save`
 * change your commit message editor and write out multi-line commits: 
   * https://zwbetz.com/use-vscode-as-your-default-text-editor-for-git/
