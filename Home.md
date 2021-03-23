@@ -1,4 +1,6 @@
-Welcome to the cards-of-carousal wiki!
+# Welcome to the cards-of-carousal wiki!
+
+## Guidelines
 
 [Git Commands](https://github.com/I3uckwheat/cards-of-carousal/wiki/Git-Commands)
 
@@ -7,3 +9,11 @@ Welcome to the cards-of-carousal wiki!
 [Using npm i](https://github.com/I3uckwheat/cards-of-carousal/wiki/Using-npm-i)
 
 [Refactoring Guidelines](https://github.com/I3uckwheat/cards-of-carousal/wiki/Refactoring-Guidelines)
+
+## CoC architecture
+
+* Player Context
+* Host Context
+* Screen Controllers
+* Socket Message System
+* Socket message flow
