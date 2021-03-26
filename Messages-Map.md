@@ -1,5 +1,5 @@
 # Introduction
-Messages are the primary mean of communication between the Host and the Player, either of them can send over a message through the socket and such message is relayed from backend to the message recipient. These 
+Messages are the primary mean of communication between the Host and the Player, either of them can send over a message through the socket and such message is relayed from backend to the message recipient. The messages are picked up in the appropriate `Context` declaration and parsed to be treated at the `Reducer`.
 
 # Messages
 
