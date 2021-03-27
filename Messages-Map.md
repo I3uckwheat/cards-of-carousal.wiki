@@ -20,6 +20,9 @@ Here follows a brief description of the numerous messages in the application as 
 
 ## Host Actions
 
+### `CLOSE_GAME`:
+  - Closes the host socket.
+
 ### `CREATE_LOBBY`:
   - Initializes the host socket, signalizing to the server that a lobby is to be created.
 
