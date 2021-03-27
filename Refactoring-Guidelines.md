@@ -18,3 +18,4 @@ There are often times where a refactor is necessary or desired, but we should fo
 * Add features that are not part of the scope of work
 * Worry too much about refactoring
 * Refactor for performance unless a performance issue is discovered
+* Refactor in the middle of a PR review. If someone has reviewed your code, don't make them re-review things unless it's a necessary change. Make a new PR instead.
