@@ -1,25 +1,14 @@
 # Introduction
-Messages are the primary mean of communication between the Host and the Player, either of them can send over a message through the socket and such message is relayed from backend to the message recipient. The messages are picked up in the appropriate `Context` declaration and parsed to be treated at the `Reducer`.
+Messages are the primary mean of communication between the Host and the Player. Either of them can send over a message through the socket which will in turn be relayed from server to the message recipient (or, in the case of a message coming from the host, broadcast to every connected player socket if no recipient is specified). The message is then picked up in the appropriate `Context` declaration, be it Host or Player, that parses it and dispatches the relevant Action in the `Reducer`.
 
 # Messages
 
-### Update
-
-<table class="tg">
-<tbody>
-  <tr>
-    <td class="tg-0pky"><strong>Flow</strong></td>
-    <td class="tg-0pky">From Host to Player</td>
-  </tr>
-  <tr>
-    <td class="tg-0pky"><strong>Objective</strong></td>
-    <td class="tg-0pky">To update player's internal state</td>
-  </tr>
-</tbody>
-</table>
+### `update`:
+  - Host → Player
+  - Updates the player's internal state to the payload passed in.
 
 
-# Usages
+# Host Actions
 
-### Update
-- On PLAYER_CONNECTED action in `HostReducer`: Used to send a confirmation that the player has successfully joined the lobby and update its display message.
+### `PLAYER_CONNECTED`:
+  - Sends a confirmation to the player that they have successfully joined the lobby.
