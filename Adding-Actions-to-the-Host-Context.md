@@ -26,6 +26,35 @@ case 'FOO_FIGHTER':
   break;
 
 ```
+## Using asynchronous fetched data to update application state
+1. open `frontend/src/contexts/HostContext/hostReducerMiddleware.js`
+2. add a case to the switch, with the case type matching the type your dispatch function will send
+3. define an async function before the exported function to fetch and return the data
+4. in your case, add brackets to allow for instantiating new variables.
+5. declare a new variable to await the return value of your async fetching function
+6. **return** the dispatch call with the data in the payload. *You must return the dispatch so that it doesn't fall through and fire twice*
+
+### Example
+
+```js
+// before hostReducer is declared
+
+async function getSomeTastyData() {
+  const deliciousData = await fetch('https://yummydata.gov/query?type=deep_fried');
+  return deliciousData;
+}
+
+...
+// in the switch
+case 'SET_TASTY_STATE': {
+   const data = await getSomeTastyData();
+   return dispatch({
+      type: 'SET_TASTY_STATE',
+      payload: { data },
+    });
+  }
+```
+
 ## Updating application state with your action
 1. open `frontend/src/contexts/HostContext/HostReducer.js`
 2. add a case to the switch, with the case type matching the type your dispatch function will send
@@ -49,7 +78,7 @@ case 'FOO_FIGHTER':
   return fightTheFoos(state, payload);
 
 ```
-**If you need to cause a side effect and update state you will need to do both of the above**
+**If you need to cause a side effect or retrieve API data **and** update state you will need to do both of the above**
 
 ## Why you need to add actions to the host context like this
 During development [bug #167](https://github.com/I3uckwheat/cards-of-carousal/issues/167) was discovered. The cause was determined to be that the useReducer hook being used was causing the dispatch to be processed a second time when the host context re-rendered.
