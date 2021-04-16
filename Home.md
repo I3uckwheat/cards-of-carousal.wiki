@@ -17,3 +17,4 @@
 * Screen Controllers
 * [Socket Message System](https://github.com/I3uckwheat/cards-of-carousal/wiki/Messages-Map)
 * Socket message flow
+* [Loading States](https://github.com/I3uckwheat/cards-of-carousal/wiki/Loading-States)
