@@ -4,7 +4,7 @@ The Host Settings Menu system has been designed to make adding additional button
 ## Using OptionButton and OptionList to build new settings menu sub-components
 
 
-### OptionButton
+### Making custom settings buttons with OptionButton
 #### API
 ```js
 <OptionButton isEnabled={bool} onEnabledClick={function} onDisabledClick={function}> children </OptionButton>
@@ -21,7 +21,7 @@ The Host Settings Menu system has been designed to make adding additional button
 
 The general pattern of settings sub-components that use the OptionButton is:
 ```js
-import React, { useContext } from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
 
 import OptionButton from './OptionButton';
@@ -53,7 +53,76 @@ export default ComponentName;
 
 `isEnabled` and `onDisabledClick` will be supplied by HostSettingsMenu when the sub-component is built so that HostSettingsMenu can control the state of, and interactions between, different sub-components (like buttons being disabled when an accordion is open). The callback you provide for `onEnabledClick` and text provided for the children are the only points of customization available for OptionButtons with this system.
 
-### OptionList
+### Making custom settings accordions with OptionList
+#### API
+```js
+    <OptionList
+      listContent={['array', 'of', 'strings']}
+      state={'current state'}
+      onClick={function}
+      onItemClick={function}
+      openText="string displayed when state === 'open'"
+      closedText="string displayed when state != 'open'"
+    />
+```
+* The `listContent` prop takes an array of strings and when the accordion is open will render one button for each of the items in the array, with the string as its text content. 
 
+* The `state` prop takes the current state in the form of a string. It will be 'open', 'enabled', or 'disabled'. Open corresponds to when the accordion is displaying the buttons referred to in the description of listContent. Enabled is when the accordion is not displaying it's button contents, but will if it is clicked. When disabled the OptionList will be greyed out and clicking it will **not** open itself.
+ 
+* The `onClick` prop takes a callback which will be fired whenever the "main" button (the part of the OptionList that is displayed regardless of its state) is clicked.
+
+* The `onItemClick` prop takes a callback which will be fired whenever one of the list item buttons are clicked. OptionList also passes the content of the corresponding list item as an argument into the function you give it.
+
+* The `openText` prop takes a string which will be displayed on the main button of the OptionList when its state === 'open'.
+
+* The `closedText` prop takes a string which will be displayed on the main button of the OptionList when its state != 'open'.
+
+#### Building a component that uses the OptionList
+
+The general pattern of settings sub-components that use the OptionList is:
+```js
+import React from 'react';
+import PropTypes from 'prop-types';
+
+import OptionList from './OptionList';
+
+const propTypes = {
+  accordionState: PropTypes.string.isRequired,
+  onClickActions: PropTypes.shape({
+    open: PropTypes.func.isRequired,
+    enabled: PropTypes.func.isRequired,
+    disabled: PropTypes.func.isRequired,
+  }).isRequired,
+};
+
+function PlayerKicker({ accordionState, onClickActions }) {
+
+  const accordionItems = ['foo', 'bar', 'baz'];
+
+  doSomething() {}
+
+  return (
+    <OptionList
+      listContent={accordionItems}
+      state={accordionState}
+      onClick={onClickActions[accordionState]}
+      onItemClick={doSomething}
+      openText="EXAMPLE OPEN TEXT"
+      closedText="EXAMPLE CLOSED TEXT"
+    />
+  );
+}
+
+PlayerKicker.propTypes = propTypes;
+
+export default PlayerKicker;
+
+```
+
+`state` and `onClick` (sort of, see the note below) will be supplied by HostSettingsMenu when the sub-component is built so that HostSettingsMenu can control the state of, and interactions between, different sub-components (like clicking an inactive button closes an open accordion). Your custom accordion component will need to supply the listContent to be rendered, the function to be executed for each of the list item buttons, and the open/closed text that will be displayed on the main button. 
+
+***
+A note on the `onClick` alternative HostSettingsMenu will supply: onClickActions. Rather than passing in a function for `onClick`, HostSettingsMenu will pass an object with each possible state ('open', 'enabled', and 'disabled') as a key, and a function for the value of each of those keys. Each of these functions will correspond to the actions that HostSettignsMenu needs to take when a click is performed on the main button in its current state. In the `onClick` of OptionList in your custom accordion sub-component you get the corresponding function for the current state using the `onClickActions[state]` pattern so that OptionList has the appropriate `onClick` function at any given time. 
+***
 
 ## Using HostSettingsMenu to assemble a settings menu sub-screen
