@@ -142,6 +142,12 @@ In this action, the deck GET is done in the same action as the SET happens, so t
 
 -----------------------
 
+## Diagrams
+
 <sub> A diagram displaying the process of a user starting a game and shuffling the join code (`getting-packs` and `join-code` loading states at the same time) </sub>
 
 ![full diagram](https://user-images.githubusercontent.com/37381007/114968570-a3eb3e80-9e44-11eb-8214-50ed475a3795.jpg)
+
+<sub> A generalized diagram </sub>
+
+![general diagram](https://user-images.githubusercontent.com/37381007/114969334-2b857d00-9e46-11eb-9ee8-08d9f7087a8b.png)
