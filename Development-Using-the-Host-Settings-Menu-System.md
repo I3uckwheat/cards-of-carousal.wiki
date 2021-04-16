@@ -126,3 +126,42 @@ A note on the `onClick` alternative HostSettingsMenu will supply: onClickActions
 ***
 
 ## Using HostSettingsMenu to assemble a settings menu sub-screen
+
+Once you have made all of the custom settings buttons/accordions you need for your settings sub-screen it's time to assemble them!
+
+Your sub-screen should take no props, and it will pass only one prop into HostSettingsMenu.
+
+#### API
+```js
+<HostSettingsMenu settingsComponentList={[{ type: 'component type', component: TheComponentToBeRendered }]}
+
+* `settingsComponentList` takes an array of objects which each have a "type" property stating if the component should be built as an accordion or as a button and a "component" property with the component that is to be rendered as the value.
+
+#### Building a settings menu sub-screen
+The general pattern of settings sub-screens that use HostSettingsMenu is simply:
+```js
+import React from 'react';
+
+import HostSettingsMenu from './HostSettingsMenu';
+import ButtonComponentOne from './SettingsSubComponents/ButtonComponentOne';
+import AccordionComponentOne from './SettingsSubComponents/AccordionComponentOne';
+import ButtonComponentTwo from './SettingsSubComponents/ButtonComponentTwo';
+
+export default function mySettingsModal() {
+  return (
+    <HostSettingsMenu
+      settingsComponentList={[
+        { type: 'button', component: ButtonComponentOne },
+        { type: 'accordion', component: AccordionComponentOne },
+        { type: 'button', component: ButtonComponentTwo },
+      ]}
+    />
+  );
+}
+```
+
+That's all you need to do to build a settings sub-screen with this system! HostSettingsMenu will take care of the rest!
+
+## Why this system is needed
+
+While I hope that you, dear future dev, find this system useful and easy to use (it saves you from having to deal with css at least!) I recognize that it's a bit complex. The largest reason for that is the design specs of this project called for interaction between sub-components (namely that when an accordion is open all other sub-components are disabled, and clicking anywhere outside of the open accordion closes it without triggering any other components). This necessitated having the state for components lifted up to a component (HostSettingsMenu) which would import all of the settings sub-components, manage their states dependent on the state of other components, and organize them into a proper settings menu.
