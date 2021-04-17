@@ -138,7 +138,7 @@ There is one special case we're aware of right now, which is actions that do bot
     }
 ```
 
-In this action, the deck GET is done in the same action as the SET happens, so there's no place for us to update the loading state to say the deck is getting fetched. If we want to be able to show a loading indicator while the deck is being fetched, we can dispatch a new `GET_DECK` action before the `SET_DECK` action is dispatched. Inside the reducer we can add the case for `GET_DECK` and make a function that adds `'getting-deck'` to the loading array. We can also add the case for `SET_DECK` inside the reducer (it's already inside the reducerMiddleware), and make sure `'getting-deck'` is removed from the loading array when the deck is set.
+In this action, the deck GET is done in the same action as the SET happens, so there's no place for us to update the loading state to say the deck is being fetched. If we want to be able to show a loading indicator while the deck is being fetched, we can dispatch a new `GET_DECK` action before the `SET_DECK` action is dispatched. Inside the reducer we can add the case for `GET_DECK` and make a function that adds `'getting-deck'` to the loading array. We can also add the case for `SET_DECK` inside the reducer (it's already inside the reducerMiddleware), and make sure `'getting-deck'` is removed from the loading array when the deck is set.
 
 -----------------------
 
