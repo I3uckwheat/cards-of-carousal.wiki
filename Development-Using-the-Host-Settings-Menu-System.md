@@ -165,6 +165,14 @@ export default function mySettingsModal() {
 
 That's all you need to do to build a settings sub-screen with this system! HostSettingsMenu will take care of the rest!
 
+## Adding a new type of sub-component
+
+If you are adding a new type of sub-component you *will* need to edit HostSettingsMenu.js. In HostSettingsMenu you will need to:
+
+1. Create a `makePopulatedNewComponent()` function that will take your new component and pass to it any needed props that will come from HostSettignsMenu, such as state control if you want it to disable when an accordion is open.
+
+2. Add a case to the `populatedComponents` switch for your new type so that it is rendered with your new `makePopulatedNewComponent` function.
+
 ## Why this system is needed
 
 While I hope that you, dear future dev, find this system useful and easy to use (it saves you from having to deal with css at least!) I recognize that it's a bit complex. The largest reason for that is the design specs of this project called for interaction between sub-components (namely that when an accordion is open all other sub-components are disabled, and clicking anywhere outside of the open accordion closes it without triggering any other components). This necessitated having the state for components lifted up to a component (HostSettingsMenu) which would import all of the settings sub-components, manage their states dependent on the state of other components, and organize them into a proper settings menu.
