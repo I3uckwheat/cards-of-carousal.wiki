@@ -95,11 +95,11 @@ const propTypes = {
   }).isRequired,
 };
 
-function PlayerKicker({ accordionState, onClickActions }) {
+function ComponentName({ accordionState, onClickActions }) {
 
   const accordionItems = ['foo', 'bar', 'baz'];
 
-  doSomething() {}
+  function doSomething() {}
 
   return (
     <OptionList
@@ -113,9 +113,9 @@ function PlayerKicker({ accordionState, onClickActions }) {
   );
 }
 
-PlayerKicker.propTypes = propTypes;
+ComponentName.propTypes = propTypes;
 
-export default PlayerKicker;
+export default ComponentName;
 
 ```
 
@@ -128,6 +128,8 @@ A note on the `onClick` alternative HostSettingsMenu will supply: onClickActions
 ## Using HostSettingsMenu to assemble a settings menu sub-screen
 
 Once you have made all of the custom settings buttons/accordions you need for your settings sub-screen it's time to assemble them!
+
+HostSettingsMenu.js does **not** need to be edited as part of this process so long as you are building sub-components with the OptionButton or OptionList as designed.
 
 Your sub-screen should take no props, and it will pass only one prop into HostSettingsMenu.
 
