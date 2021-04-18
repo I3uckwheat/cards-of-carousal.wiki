@@ -136,6 +136,7 @@ Your sub-screen should take no props, and it will pass only one prop into HostSe
 <HostSettingsMenu settingsComponentList={[{ type: 'component type', component: TheComponentToBeRendered }]}
 
 * `settingsComponentList` takes an array of objects which each have a "type" property stating if the component should be built as an accordion or as a button and a "component" property with the component that is to be rendered as the value.
+```
 
 #### Building a settings menu sub-screen
 The general pattern of settings sub-screens that use HostSettingsMenu is simply:
