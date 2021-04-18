@@ -124,7 +124,7 @@ And that's it
 
 ### Special Cases
 
-There is one special case we're aware of right now, which is actions that do both a GET and SET in a single action. This is done with `await` and can be seen for the `SET_DECK` action
+**1**. In this action, the deck GET is done in the same action as the SET happens, so there's no place for us to update the loading state to say the deck is being fetched.
 
 ```js
     // hostReducerMiddleware.js
@@ -138,7 +138,45 @@ There is one special case we're aware of right now, which is actions that do bot
     }
 ```
 
-In this action, the deck GET is done in the same action as the SET happens, so there's no place for us to update the loading state to say the deck is being fetched. If we want to be able to show a loading indicator while the deck is being fetched, we can dispatch a new `GET_DECK` action before the `SET_DECK` action is dispatched. Inside the reducer we can add the case for `GET_DECK` and make a function that adds `'getting-deck'` to the loading array. We can also add the case for `SET_DECK` inside the reducer (it's already inside the reducerMiddleware), and make sure `'getting-deck'` is removed from the loading array when the deck is set.
+If we want to be able to show a loading indicator while the deck is being fetched, we can dispatch a new `GET_DECK` action before the `SET_DECK` action is dispatched. Inside the reducer we can add the case for `GET_DECK` and make a function that adds `'getting-deck'` to the loading array. We can also add the case for `SET_DECK` inside the reducer (it's already inside the reducerMiddleware), and make sure `'getting-deck'` is removed from the loading array when the deck is set.
+
+--------
+
+**2**. In cases where loading is completed when `Player` receives an `update` message from the `Host`, we need a way to remove the correct loading state from the loading array. To do this, an optional `removeLoading` value can be added to the payload on the `Host` side before the message is sent.
+
+Example: A player joins the lobby and the loading state is set to `['joining-lobby']`. When the player successfully joins, the Host sends an `update` message to the player:
+
+```js
+function sendPlayerConnectedMessage(payload) {
+  socketInstance.sendMessage({
+    event: 'update',
+    recipients: [payload.playerId],
+    payload: {
+      gameState: 'connected',
+      message: {
+        big: "You've joined the lobby",
+        small: 'Please wait for the host to start the game',
+      },
+    },
+  });
+}
+```
+If we add `removeLoading: 'joining-lobby'` to the payload, we can let the player reducer know that this value needs to be removed from the loading array.
+This is handled in the updated `update` function inside `playerReducer.js`:
+```js
+function update(state, payload) {
+  const { removeLoading, ...newData } = payload;
+  return {
+    ...state,
+    ...newData,
+    loading: removeLoading
+      ? state.loading.filter((loadingVal) => loadingVal !== removeLoading)
+      : state.loading,
+  };
+}
+```
+
+Now if there's a `removeLoading` value present, we know which value to remove from the loading array.
 
 -----------------------
 
