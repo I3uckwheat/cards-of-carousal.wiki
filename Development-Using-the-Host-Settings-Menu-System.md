@@ -176,3 +176,8 @@ If you are adding a new type of sub-component you *will* need to edit HostSettin
 ## Why this system is needed
 
 While I hope that you, dear future dev, find this system useful and easy to use (it saves you from having to deal with css at least!) I recognize that it's a bit complex. The largest reason for that is the design specs of this project called for interaction between sub-components (namely that when an accordion is open all other sub-components are disabled, and clicking anywhere outside of the open accordion closes it without triggering any other components). This necessitated having the state for components lifted up to a component (HostSettingsMenu) which would import all of the settings sub-components, manage their states dependent on the state of other components, and organize them into a proper settings menu.
+
+## Common Errors
+
+### cannot read property 'undefined' of undefined
+If you get an error reading "cannot read property 'undefined' of undefined" and you see several propType errors being logged to your console double check that you gave the correct type to all accordion components in any settings menu sub-screens you've made.
