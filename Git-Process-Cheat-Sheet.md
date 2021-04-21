@@ -50,13 +50,10 @@ This can happen when you are dependent on some changes that were merged after yo
 * Use `git stash` if you are not ready to commit a meaningful commit
 * Create a backup branch in case things go south and you need to restart.
 * Checkout to `main` and pull: `git checkout main; git pull`
-* checkout back to your feature branch and merge `main`: `git merge main --ff-only`
-    * We use the `--ff-only` flag to prevent a merge commit
-* If the `--ff-only` flag fails and asks you to do a **rebase**: `git rebase main`
-* If you cannot rebase without conflicts, cancel the rebase and run `git merge main` and fix conflicts manually.
+* run `git merge main` and fix conflicts manually.
 * If this doesn't go smoothly and you do not know how to progress, ask for help
 
-## I need to return the code I stashed back to my working enviornment
+## I need to return the code I stashed back to my working environment
 * use `git stash pop` or `git stash apply`
 
 ## I need to make some changes to my commit messages
