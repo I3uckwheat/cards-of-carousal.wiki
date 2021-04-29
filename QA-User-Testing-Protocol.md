@@ -23,7 +23,7 @@ There are 3 columns:
 
 **2. Tests in Progress:** 
 
-I have created tags: `Android Testing Needed`, `iOS Testing Needed`, `Desktop Testing Needed`. Once you complete all the test for one of the above please remove the corresponding tag and move it into the **Tests In Progress** column. 
+I have created tags: `Android Testing Needed`, `iOS Testing Needed`, `Desktop Testing Needed`, `Accessibility Testing Needed`. Once you complete all the test for one of the above please remove the corresponding tag and move it into the **Tests In Progress** column. 
 
 
 **3. All Tests Complete:** 
