@@ -30,3 +30,17 @@ If you are the person to complete the final checkmarks on a test ticket, move it
 
 
 
+# Testing Directions
+
+Please keep track of the following as you test in the event you find a bug:
+
+- What data you input/the output (if data input is necessary for your test scenario)
+- The steps taken during the test
+- What browser & device are being used
+- Screenshot/video screen capture for the bug ticket.
+
+If you find a bug follow the Bug Protocol below!
+
+# Bug Protocol
+
+If there are different issues per Test Case make one bug ticket per issue. If you find the same issue on multiple browsers on the SAME device, you can make one bug ticket and note all browsers it occurs in.
