@@ -45,6 +45,6 @@ If you find a bug follow the Bug Protocol below!
 
 # Bug Protocol
 
-Use this [Bug Issue Template](link to template)
+Use this [Bug Issue Template](link to template) to create an issue in the  the [Bugs/Refactor Kanban](https://github.com/I3uckwheat/cards-of-carousal/projects/2) under the `Triage` column with the correct tags. 
 
 If there are multiple unique bugs per test case make one bug ticket per issue. If you find the same issue on multiple browsers on the SAME device, you can make one bug ticket and note all browsers it occurs in.
