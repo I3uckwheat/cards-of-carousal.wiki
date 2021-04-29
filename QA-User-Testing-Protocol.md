@@ -7,6 +7,8 @@ All testing is to be on the live site: https://cardsofcarousal.com/
 
 Multiple people can (and should) work on each test case as they require testing on multiple different browser and devices. 
 
+Feel free to try and break it in ways that are not included in your test case as well (I'm sure I did not think of everything)!
+
 # [QA Kanban](https://github.com/I3uckwheat/cards-of-carousal/projects/4)
 There are 3 columns:
 
@@ -43,4 +45,6 @@ If you find a bug follow the Bug Protocol below!
 
 # Bug Protocol
 
-If there are different issues per Test Case make one bug ticket per issue. If you find the same issue on multiple browsers on the SAME device, you can make one bug ticket and note all browsers it occurs in.
+Use this [Bug Issue Template](link to template)
+
+If there are multiple unique bugs per test case make one bug ticket per issue. If you find the same issue on multiple browsers on the SAME device, you can make one bug ticket and note all browsers it occurs in.
