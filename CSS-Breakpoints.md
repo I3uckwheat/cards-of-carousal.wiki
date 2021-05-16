@@ -6,9 +6,9 @@ The host breakpoints and player breakpoints have been separated into two separat
 ## How to Use
 ```js
 
-import {breakpoint} from '/path/to/config.js'
+import {breakpoints} from '/path/to/config.js'
 
-// Here we can destructure the object further to refer to the specific player or host breakpoints we need
+// We can destructure the object further to refer to the specific player or host breakpoints we need
 const {playerBreakpoints} = breakpoint
 
 const myElement = styled.div`
