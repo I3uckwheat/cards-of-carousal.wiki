@@ -13,11 +13,11 @@ const {playerBreakpoints} = breakpoint
 
 const myElement = styled.div`
 
-media(min-width: playerBreakpoints.smallMobile){
+media(min-width: ${playerBreakpoints.smallMobile}){
 // styles
 }
 
-media(min-width: playerBreakpoints.largeMobile){
+media(min-width: ${playerBreakpoints.largeMobile}){
 // styles
 }
 `
